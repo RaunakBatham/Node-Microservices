@@ -1,0 +1,88 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Express Typescript Starter",
+    "version": "1.0.0",
+    "description": "API documentation for Express Typescript Starter project."
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Get Hello World message",
+        "responses": {
+          "200": {
+            "description": "Returns Hello World!",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Hello World!"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sms": {
+      "post": {
+        "summary": "Send an SMS message",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "to": { "type": "string", "example": "+1234567890" },
+                  "from": { "type": "string", "example": "+0987654321" },
+                  "body": { "type": "string", "example": "Hello from Swagger!" }
+                },
+                "required": ["to", "from", "body"]
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "SMS sent successfully.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string",
+                        "example": "SMS sent successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Missing required fields.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "error": {
+                        "type": "string",
+                        "example": "Missing required fields: to, from, and body are required."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
