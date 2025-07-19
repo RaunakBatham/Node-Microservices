@@ -6,7 +6,7 @@
     "description": "API documentation for Users Management API."
   },
   "paths": {
-    "/": {
+    "/users": {
       "get": {
         "tags": ["Users"],
         "summary": "Get all users",
@@ -47,7 +47,7 @@
         }
       }
     },
-    "/{id}": {
+    "/users/{id}": {
       "get": {
         "tags": ["Users"],
         "summary": "Get user by ID",
@@ -101,7 +101,7 @@
         }
       }
     },
-    "/login": {
+    "/login/login": {
       "post": {
         "tags": ["Login"],
         "summary": "Login user",
@@ -137,7 +137,7 @@
         }
       }
     },
-    "/me": {
+    "/login/me": {
       "get": {
         "tags": ["Login"],
         "summary": "Get current user info",
@@ -154,7 +154,7 @@
         }
       }
     },
-    "/logout": {
+    "/login/logout": {
       "post": {
         "tags": ["Login"],
         "summary": "Logout user",

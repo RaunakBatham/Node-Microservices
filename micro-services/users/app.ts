@@ -31,9 +31,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-app.use("/", loginRouter);
-app.use("/", usersRouter);
+app.use("/login", loginRouter);
+app.use("/users", usersRouter);
 
+// Catch-all route for undefined routes
+app.use((req: Request, res: Response, next: NextFunction) => {
+  res.status(404).send("Sorry can't find that!");
+});
 
 // Error handling middleware
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
