@@ -2,10 +2,17 @@ import { Request, RequestHandler, Response } from "express";
 import { v4 as uuidv4 } from "uuid";
 import User from "../../models/user.model";
 
-export const createUser = async (req: Request, res: Response) => {
+export const createUser = async (payload: any) => {
   try {
-    const { username, email, password, role, isActive, createdAt, updatedAt } =
-      req.body;
+    const {
+      username,
+      email,
+      password,
+      role = "user",
+      isActive = true,
+      createdAt = new Date(),
+      updatedAt = new Date(),
+    } = payload;
     const user = await User.create({
       username,
       email,
@@ -15,10 +22,10 @@ export const createUser = async (req: Request, res: Response) => {
       createdAt: createdAt ? new Date(createdAt) : new Date(),
       updatedAt: updatedAt ? new Date(updatedAt) : new Date(),
     });
-    res.status(201).json(user);
+    return user;
   } catch (err) {
     console.log(err);
-    res.status(500).json({ message: "Internal server error" });
+    throw new Error("Internal server error");
   }
 };
 
