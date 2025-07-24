@@ -9,6 +9,8 @@ export async function sendEmail(req: Request, res: Response): Promise<void> {
     to: "007raunakbatham@gmail.com", // list of receivers
     subject: req.body.subject || "Hello", // Subject line
     html: req.body.html || "Hello world?", // html body
+    status: "pending",
+    response: "",
   };
 
   try {
@@ -27,21 +29,22 @@ export async function sendEmail(req: Request, res: Response): Promise<void> {
     console.log("Server is ready to take our messages");
 
     const info = await transporter.sendMail(emailObject);
+    console.log(info);
+    console.log("Message sent: %s", info.messageId);
+    console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+
 
     emailObject.status = "sent";
     emailObject.response = info.messageId;
-
-    console.log("Message sent: %s", info.messageId);
-    console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
 
     EmailLog.create(emailObject);
 
     res.status(200).send("Email sent successfully!");
   } catch (err: any) {
     console.error("Error while sending mail", err);
-    res.status(500).send("Error while sending mail");
     emailObject.status = "failed";
     emailObject.response = err.message;
     EmailLog.create(emailObject);
+    res.status(500).send("Error while sending mail");
   }
 }

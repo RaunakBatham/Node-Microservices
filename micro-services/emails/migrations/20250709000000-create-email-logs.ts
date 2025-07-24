@@ -1,7 +1,7 @@
 import { DataTypes } from "sequelize";
 
 export async function up({ context }: { context: any }) {
-  await context.createTable("email-logs", {
+  await context.createTable("email_logs", {
     id: {
       type: DataTypes.INTEGER,
       autoIncrement: true,
@@ -46,5 +46,5 @@ export async function up({ context }: { context: any }) {
 }
 
 export async function down({ context }: { context: any }) {
-  await context.dropTable("email-logs");
+  await context.dropTable("email_logs");
 }

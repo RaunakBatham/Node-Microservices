@@ -46,35 +46,35 @@
                 "required": ["to", "from", "body"]
               }
             }
-          },
-          "responses": {
-            "200": {
-              "description": "SMS sent successfully.",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "type": "object",
-                    "properties": {
-                      "message": {
-                        "type": "string",
-                        "example": "SMS sent successfully."
-                      }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SMS sent successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "SMS sent successfully."
                     }
                   }
                 }
               }
-            },
-            "400": {
-              "description": "Missing required fields.",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "type": "object",
-                    "properties": {
-                      "error": {
-                        "type": "string",
-                        "example": "Missing required fields: to, from, and body are required."
-                      }
+            }
+          },
+          "400": {
+            "description": "Missing required fields.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Missing required fields: to, from, and body are required."
                     }
                   }
                 }

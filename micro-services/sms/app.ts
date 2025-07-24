@@ -2,27 +2,40 @@ import express, { NextFunction, Request, Response } from "express";
 import swaggerUi from "swagger-ui-express";
 import swaggerDocument from "./swagger.json";
 import morgan from "morgan";
-import User from "./models/user.model";
-import { createMessage } from "./integrations/twilio";
+import cors from "cors";
+import rateLimit from "express-rate-limit";
+import smsRouter from "./modules/sms/router";
 
+// Initialize the Express application
 const app = express();
 
+// Create a rate limiter
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // Limit each IP to 100 requests per windowMs
+  message: "Too many requests from this IP, please try again after 15 minutes.",
+});
+
+// Apply the rate limiter to all requests
+app.use(limiter);
+
+// Middleware to Log requests
 app.use(morgan("combined"));
+
+// Middleware to parse JSON bodies and URL-encoded bodies
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// TODO: Add Authentication with users service
+// Middleware to handle CORS (Cross-Origin Resource Sharing)
+app.use(cors());
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-app.post("/sms", async (req: Request, res: Response): Promise<void> => {
-  const { to, from, body } = req.body;
-  if (!to || !from || !body) {
-    res.status(400).json({
-      error: "Missing required fields: to, from, and body are required.",
-    });
-  }
-  await createMessage(to, from, body);
-  res.status(200).json({ message: "SMS sent successfully." });
+
+app.use("/sms", smsRouter);
+
+// Catch-all route for undefined routes
+app.use((req: Request, res: Response, next: NextFunction) => {
+  res.status(404).send("Sorry can't find that!");
 });
 
 // Error handling middleware

@@ -7,11 +7,11 @@ export async function up({ context }: { context: any }) {
       autoIncrement: true,
       primaryKey: true,
     },
-    to: {
+    from: {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    from: {
+    to: {
       type: DataTypes.STRING,
       allowNull: false,
     },
@@ -20,16 +20,13 @@ export async function up({ context }: { context: any }) {
       allowNull: false,
     },
     status: {
-      type: DataTypes.ENUM("success", "failed"),
+      type: DataTypes.ENUM("pending", "sent", "failed"),
       allowNull: false,
+      defaultValue: "pending",
     },
-    providerResponse: {
+    response: {
       type: DataTypes.TEXT,
       allowNull: false,
-    },
-    errorMessage: {
-      type: DataTypes.TEXT,
-      allowNull: true,
     },
     createdAt: {
       allowNull: false,

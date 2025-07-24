@@ -46,7 +46,11 @@ EmailLog.init(
       defaultValue: DataTypes.NOW,
     },
   },
-  { sequelize, tableName: "email-logs" }
+  {
+    sequelize,
+    tableName: "email_logs",
+    timestamps: true,
+  }
 );
 
 export default EmailLog;

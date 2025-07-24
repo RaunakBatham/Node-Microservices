@@ -1,30 +1,20 @@
 import { Model, DataTypes } from "sequelize";
 import { sequelize } from "../utils/database";
 
-class SmsLog extends Model {
-  public id!: number;
-  public to!: string;
-  public from!: string;
-  public body!: string;
-  public status!: "success" | "failed";
-  public providerResponse!: string;
-  public errorMessage?: string;
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
-}
+class SmsLog extends Model {}
 
 SmsLog.init(
   {
     id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
     },
-    to: {
+    from: {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    from: {
+    to: {
       type: DataTypes.STRING,
       allowNull: false,
     },
@@ -33,21 +23,27 @@ SmsLog.init(
       allowNull: false,
     },
     status: {
-      type: DataTypes.ENUM("success", "failed"),
+      type: DataTypes.ENUM("pending", "sent", "failed"),
       allowNull: false,
+      defaultValue: "pending",
     },
-    providerResponse: {
+    response: {
       type: DataTypes.TEXT,
       allowNull: false,
     },
-    errorMessage: {
-      type: DataTypes.TEXT,
-      allowNull: true,
+    createdAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
+    },
+    updatedAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
     },
   },
   {
     sequelize,
-    modelName: "SmsLog",
     tableName: "sms_logs",
     timestamps: true,
   }
