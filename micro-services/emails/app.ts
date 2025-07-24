@@ -4,7 +4,7 @@ import swaggerDocument from "./swagger.json";
 import morgan from "morgan";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
-import { sendEmail } from "./modules/email/module";
+import emailRouter from "./modules/email/router";
 
 // Initialize the Express application
 const app = express();
@@ -31,10 +31,7 @@ app.use(cors());
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-app.get("/", async (req: Request, res: Response) => {
-  await sendEmail();
-  res.send("Email sent successfully!");
-});
+app.use("/emails", emailRouter);
 
 // Catch-all route for undefined routes
 app.use((req: Request, res: Response, next: NextFunction) => {

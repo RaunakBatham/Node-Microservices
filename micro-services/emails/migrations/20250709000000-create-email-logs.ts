@@ -1,48 +1,50 @@
 import { DataTypes } from "sequelize";
 
 export async function up({ context }: { context: any }) {
-  await context.queryInterface.createTable("sms_logs", {
+  await context.createTable("email-logs", {
     id: {
       type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
     },
-    to: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
     from: {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    body: {
+    to: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    subject: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    html: {
       type: DataTypes.TEXT,
       allowNull: false,
     },
     status: {
-      type: DataTypes.ENUM("success", "failed"),
+      type: DataTypes.ENUM("pending", "sent", "failed"),
       allowNull: false,
+      defaultValue: "pending",
     },
-    providerResponse: {
-      type: DataTypes.TEXT,
-      allowNull: false,
-    },
-    errorMessage: {
+    response: {
       type: DataTypes.TEXT,
       allowNull: true,
     },
     createdAt: {
-      allowNull: false,
       type: DataTypes.DATE,
+      allowNull: false,
       defaultValue: new Date(),
     },
     updatedAt: {
-      allowNull: false,
       type: DataTypes.DATE,
+      allowNull: false,
       defaultValue: new Date(),
     },
   });
 }
+
 export async function down({ context }: { context: any }) {
-  await context.queryInterface.dropTable("sms_logs");
+  await context.dropTable("email-logs");
 }

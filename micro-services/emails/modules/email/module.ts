@@ -1,6 +1,16 @@
+import { Request, Response } from "express";
+import EmailLog from "../../models/email-logs.model";
+
 const nodemailer = require("nodemailer");
 
-export async function sendEmail(): Promise<void> {
+export async function sendEmail(req: Request, res: Response): Promise<void> {
+  const emailObject: any = {
+    from: `"Zavikal" <${process.env.SMTP_USER}>`, // sender address
+    to: "007raunakbatham@gmail.com", // list of receivers
+    subject: req.body.subject || "Hello", // Subject line
+    html: req.body.html || "Hello world?", // html body
+  };
+
   try {
     // Create a transporter for SMTP
     const transporter = nodemailer.createTransport({
@@ -16,17 +26,22 @@ export async function sendEmail(): Promise<void> {
     await transporter.verify();
     console.log("Server is ready to take our messages");
 
-    const info = await transporter.sendMail({
-      from: '"Zavikal" <007raunakbatham@gmail.com>', // sender address
-      to: "007raunakbatham@gmail.com", // list of receivers
-      subject: "Hello", // Subject line
-      //   text: "Hello world?", // plain text body
-      html: "<b>Hello world?</b>", // html body
-    });
+    const info = await transporter.sendMail(emailObject);
+
+    emailObject.status = "sent";
+    emailObject.response = info.messageId;
 
     console.log("Message sent: %s", info.messageId);
     console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
-  } catch (err) {
+
+    EmailLog.create(emailObject);
+
+    res.status(200).send("Email sent successfully!");
+  } catch (err: any) {
     console.error("Error while sending mail", err);
+    res.status(500).send("Error while sending mail");
+    emailObject.status = "failed";
+    emailObject.response = err.message;
+    EmailLog.create(emailObject);
   }
 }
