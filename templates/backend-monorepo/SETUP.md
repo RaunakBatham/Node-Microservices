@@ -35,7 +35,7 @@
 6. Setup VS Code settings.json and launch.json
     ```json settings.json
     "files.exclude": {
-      "node_modules": true,
+      "**/*node_modules": true,
       "**/*.js.map": true,
       "**/*.js": true
     }
