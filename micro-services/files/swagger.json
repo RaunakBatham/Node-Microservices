@@ -1,0 +1,87 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Files API",
+    "version": "1.0.0",
+    "description": "API for managing file uploads and downloads"
+  },
+  "paths": {
+    "/files/upload": {
+      "post": {
+        "summary": "Upload a file",
+        "consumes": ["multipart/form-data"],
+        "parameters": [
+          {
+            "in": "formData",
+            "name": "file",
+            "type": "file",
+            "required": true,
+            "description": "The file to upload"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "File uploaded successfully"
+          }
+        }
+      }
+    },
+    "/files/{id}": {
+      "get": {
+        "summary": "Get a temporary URL to view a file",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "The ID of the file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A temporary URL to the file"
+          }
+        }
+      }
+    },
+    "/files/{id}/download": {
+      "get": {
+        "summary": "Download a file",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "The ID of the file"
+          },
+          {
+            "in": "query",
+            "name": "token",
+            "type": "string",
+            "required": true,
+            "description": "A temporary token to access the file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file to download"
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header"
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}

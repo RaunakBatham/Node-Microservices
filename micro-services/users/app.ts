@@ -4,6 +4,7 @@ import swaggerDocument from "./swagger.json";
 import morgan from "morgan";
 import usersRouter from "./modules/users/router";
 import loginRouter from "./modules/login/router";
+import authRouter from "./modules/auth/router";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 
@@ -33,6 +34,7 @@ app.use(cors());
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 app.use("/login", loginRouter);
 app.use("/users", usersRouter);
+app.use("/auth", authRouter);
 
 // Catch-all route for undefined routes
 app.use((req: Request, res: Response, next: NextFunction) => {
